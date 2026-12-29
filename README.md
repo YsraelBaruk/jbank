@@ -7,6 +7,22 @@
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
+
+## Apresentação
+https://github.com/user-attachments/assets/2a380ea4-0ba7-42e8-8952-d89511cdaff4
+
+Vídeo demonstrando as requisições da API (criar carteira, depositar, transferir e consultar extrato) no Vimeo: [004-jbank](https://player.vimeo.com/video/1258456932).
+
+## Imagens do Projeto
+
+| `SELECT * FROM tb_deposits` | `SELECT * FROM tb_transfers` |
+|---|---|
+| ![Depósitos](media/screenshot-01.png) | ![Transferências](media/screenshot-02.png) |
+
+| `SELECT * FROM tb_wallets` | `WalletService.java` |
+|---|---|
+| ![Carteiras](media/screenshot-03.png) | ![WalletService](media/screenshot-04.png) |
+
 API REST para gerenciamento de carteiras digitais: permite cadastrar e excluir carteiras, realizar depósitos e transferências entre carteiras e consultar o extrato paginado de cada uma com depósitos e transferências unificados.
 
 Documentação interativa da API: abra [`docs.html`](docs.html) no navegador.
@@ -368,22 +384,6 @@ A aplicação estará disponível em:
 ```text
 http://localhost:8080
 ```
-
-## Banco de dados e código
-
-| `SELECT * FROM tb_deposits` | `SELECT * FROM tb_transfers` |
-|---|---|
-| ![Depósitos](media/screenshot-01.png) | ![Transferências](media/screenshot-02.png) |
-
-| `SELECT * FROM tb_wallets` | `WalletService.java` |
-|---|---|
-| ![Carteiras](media/screenshot-03.png) | ![WalletService](media/screenshot-04.png) |
-
-## Apresentação
-
-<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1258456932?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="004-jbank"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
-
-Vídeo demonstrando as requisições da API (criar carteira, depositar, transferir e consultar extrato) no Vimeo: [004-jbank](https://player.vimeo.com/video/1258456932).
 
 ## Como testar as requisições
 
