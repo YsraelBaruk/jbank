@@ -138,8 +138,6 @@ A aplicação fica disponível em `http://localhost:8080`. O Compose sobe o MySQ
 
 Para rodar fora do Docker: `docker compose -f docker/docker-compose.yml up -d mysql` e `./mvnw spring-boot:run`, ajustando as credenciais em `src/main/resources/application.properties`. O Hibernate está com `ddl-auto=update`, criando as tabelas na inicialização.
 
-> Bancos criados antes da renomeação de `tb_wallers` para `tb_wallets`: veja [`docker/migrations/`](docker/migrations/).
-
 ## Como testar
 
 Use a coleção Bruno em [`docs.html`](docs.html), o Postman ou cURL:
