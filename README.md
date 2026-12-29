@@ -369,15 +369,15 @@ A aplicação estará disponível em:
 http://localhost:8080
 ```
 
-## Screenshots
+## Banco de dados e código
 
-| Criar carteira | Depositar |
+| `SELECT * FROM tb_deposits` | `SELECT * FROM tb_transfers` |
 |---|---|
-| ![Criar carteira](media/screenshot-01.png) | ![Depositar](media/screenshot-02.png) |
+| ![Depósitos](media/screenshot-01.png) | ![Transferências](media/screenshot-02.png) |
 
-| Transferir | Consultar extrato |
+| `SELECT * FROM tb_wallets` | `WalletService.java` |
 |---|---|
-| ![Transferir](media/screenshot-03.png) | ![Consultar extrato](media/screenshot-04.png) |
+| ![Carteiras](media/screenshot-03.png) | ![WalletService](media/screenshot-04.png) |
 
 ## Apresentação
 
