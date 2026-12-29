@@ -40,7 +40,7 @@ public class WalletController {
         walletService.depositMoney(
                 walletId,
                 dto,
-                servletRequest.getParameter("x-user-ip")
+                (String) servletRequest.getAttribute("x-user-ip")
         );
         return ResponseEntity.ok().build();
     }

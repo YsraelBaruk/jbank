@@ -41,7 +41,7 @@ public class WalletService {
         var wallet = new Wallet();
         wallet.setBalance(BigDecimal.ZERO);
         wallet.setName(dto.name());
-        wallet.setCpf(dto.name());
+        wallet.setCpf(dto.cpf());
         wallet.setEmail(dto.email());
         return walletRepository.save(wallet);
     }
