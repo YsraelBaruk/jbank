@@ -123,7 +123,7 @@ erDiagram
 
 Tabelas no banco: `tb_wallets`, `tb_deposit` e `tb_transfers`.
 
-Bancos criados antes da renomeação de `tb_wallers` para `tb_wallets` precisam aplicar a migration [`docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql`](docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql):
+Bancos criados antes da renomeação de `tb_wallers` para `tb_wallets` precisam aplicar a migration [`docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql`](docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql) **antes de subir a nova versão da aplicação** (senão o Hibernate cria uma tabela `tb_wallets` vazia e as FKs de `tb_deposit`/`tb_transfers` continuam apontando para `tb_wallers`):
 
 ```bash
 docker compose -f docker/docker-compose.yml exec -T mysql \
