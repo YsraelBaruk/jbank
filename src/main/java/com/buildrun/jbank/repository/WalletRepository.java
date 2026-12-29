@@ -24,14 +24,14 @@ public interface WalletRepository extends JpaRepository<Wallet, UUID> {
             WHERE tb_transfers.wallet_receiver_id = UUID_TO_BIN(?1) OR tb_transfers.wallet_sender_id = UUID_TO_BIN(?1)
             UNION ALL
                 SELECT
-                    BIN_TO_UUID(tb_deposits.deposit_id) as statement_id,
+                    BIN_TO_UUID(tb_deposit.deposit_id) as statement_id,
                     "deposit" as type,
-                    tb_deposits.deposit_value as statement_value,
-                    BIN_TO_UUID(tb_deposits.wallet_id) as wallet_receiver,
+                    tb_deposit.deposit_value as statement_value,
+                    BIN_TO_UUID(tb_deposit.wallet_id) as wallet_receiver,
                     "" as wallet_sender,
-                    tb_deposits.local_date_time as statement_date_time
-                FROM tb_deposits
-                WHERE tb_deposits.wallet_id = UUID_TO_BIN(?1)
+                    tb_deposit.local_date_time as statement_date_time
+                FROM tb_deposit
+                WHERE tb_deposit.wallet_id = UUID_TO_BIN(?1)
             """;
 
     String SQL_COUNT_STATEMENT = """

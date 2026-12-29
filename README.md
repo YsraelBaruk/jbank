@@ -121,7 +121,7 @@ erDiagram
     }
 ```
 
-Tabelas no banco: `tb_wallers`, `tb_deposits` e `tb_transfers`.
+Tabelas no banco: `tb_wallers`, `tb_deposit` e `tb_transfers`.
 
 ## Endpoints
 
@@ -464,7 +464,7 @@ Foi adotada uma arquitetura em camadas para separar responsabilidades entre cont
 
 ### MySQL e query nativa para o extrato
 
-O MySQL foi escolhido por já estar provisionado via Docker Compose no projeto. O extrato é montado com uma query nativa que faz `UNION ALL` entre `tb_transfers` e `tb_deposits`, ordenado por data de forma paginada.
+O MySQL foi escolhido por já estar provisionado via Docker Compose no projeto. O extrato é montado com uma query nativa que faz `UNION ALL` entre `tb_transfers` e `tb_deposit`, ordenado por data de forma paginada.
 
 ## Roadmap
 
