@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mysql:latest
+    image: mysql:8.4
     environment:
       - MYSQL_USER=jbank
       - MYSQL_PASSWORD=secret
@@ -8,3 +8,27 @@ services:
       - MYSQL_ROOT_PASSWORD=123
     ports:
       - 3306:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    ports:
+      - 8080:8080
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/jbankdb
+      - SPRING_DATASOURCE_USERNAME=jbank
+      - SPRING_DATASOURCE_PASSWORD=secret
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
