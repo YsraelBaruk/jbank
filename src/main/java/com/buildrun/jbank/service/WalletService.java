@@ -11,9 +11,9 @@ import com.buildrun.jbank.repository.DepositRepository;
 import com.buildrun.jbank.repository.WalletRepository;
 import com.buildrun.jbank.repository.dto.StatementView;
 import jakarta.transaction.Transactional;
-import jakarta.validation.Valid;
 import org.hibernate.query.SortDirection;
 import org.jspecify.annotations.NonNull;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -43,23 +43,25 @@ public class WalletService {
         wallet.setName(dto.name());
         wallet.setCpf(dto.cpf());
         wallet.setEmail(dto.email());
-        return walletRepository.save(wallet);
+        try {
+            return walletRepository.save(wallet);
+        } catch (DataIntegrityViolationException e) {
+            throw new WalletDataAlreadyExistsException("cpf or email already exists");
+        }
     }
 
-    public boolean deleteWallet(UUID walletId) {
-        var wallet = walletRepository.findById(walletId);
-        if (wallet.isPresent()) {
-            if (wallet.get().getBalance().compareTo(BigDecimal.ZERO) != 0) {
-                throw new DeleteWalletException(
-                        "the balance is not zero. The current amount is more than 0");
-            }
-            walletRepository.deleteById(walletId);
+    public void deleteWallet(UUID walletId) {
+        var wallet = walletRepository.findById(walletId)
+                .orElseThrow(() -> new WalletNotFoundException("there is no wallet with this id"));
+        if (wallet.getBalance().compareTo(BigDecimal.ZERO) != 0) {
+            throw new DeleteWalletException(
+                    "the balance is not zero. The current amount is more than 0");
         }
-        return wallet.isPresent();
+        walletRepository.deleteById(walletId);
     }
 
     @Transactional
-    public void depositMoney(UUID walletId, @Valid DepositMoneyDto dto, String ipAddress) {
+    public void depositMoney(UUID walletId, DepositMoneyDto dto, String ipAddress) {
         var wallet =  walletRepository.findById(walletId)
                 .orElseThrow(() -> new WalletNotFoundException("there is no wallet with this id"));
         var deposit = new Deposit();
@@ -75,7 +77,11 @@ public class WalletService {
     public StatementDto getStatements(UUID walletId, Integer page, Integer pageSize) {
         var wallet = walletRepository.findById(walletId)
                 .orElseThrow(() -> new WalletNotFoundException("there is no wallet with this id"));
-        var pageRequest = PageRequest.of(page, pageSize, Sort.Direction.DESC, "statement_date_time");
+        var pageRequest = PageRequest.of(
+                Math.max(page, 0),
+                Math.min(Math.max(pageSize, 1), 100),
+                Sort.Direction.DESC,
+                "statement_date_time");
         var statements = walletRepository.findStatements(walletId.toString(), pageRequest)
                 .map(view -> mapToDto(walletId, view));
         return new StatementDto(
@@ -104,10 +110,10 @@ public class WalletService {
         return new StatementItemDto(
                 view.getStatementId(),
                 view.getType(),
-                "money received from " + view.getWalletReceiver(),
+                "money received from " + view.getWalletSender(),
                 view.getStatementValue(),
                 view.getStatementDateTime(),
-                StatementOperation.DEBIT
+                StatementOperation.CREDIT
         );
     }
 
@@ -115,10 +121,10 @@ public class WalletService {
         return new StatementItemDto(
                 view.getStatementId(),
                 view.getType(),
-                "money sent to " + view.getWalletSender(),
+                "money sent to " + view.getWalletReceiver(),
                 view.getStatementValue(),
                 view.getStatementDateTime(),
-                StatementOperation.CREDIT
+                StatementOperation.DEBIT
         );
     }
 

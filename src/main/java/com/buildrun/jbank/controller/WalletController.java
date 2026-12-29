@@ -29,8 +29,8 @@ public class WalletController {
 
     @DeleteMapping(path = "/{walletId}")
     public ResponseEntity<Void> deleteWallet(@PathVariable("walletId") UUID walletId) {
-        var deleted = walletService.deleteWallet(walletId);
-        return deleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
+        walletService.deleteWallet(walletId);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping(path = "/{walletId}/deposits")

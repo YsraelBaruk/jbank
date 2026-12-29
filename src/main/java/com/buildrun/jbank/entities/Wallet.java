@@ -6,7 +6,7 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 @Entity
-@Table(name = "tb_wallers")
+@Table(name = "tb_wallets")
 public class Wallet {
     @Id
     @Column(name = "wallet_id")

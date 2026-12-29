@@ -3,6 +3,7 @@ package com.buildrun.jbank.service;
 import com.buildrun.jbank.controller.dto.TransferMoneyDto;
 import com.buildrun.jbank.entities.Transfer;
 import com.buildrun.jbank.entities.Wallet;
+import com.buildrun.jbank.exception.ProblemTypes;
 import com.buildrun.jbank.exception.TransferException;
 import com.buildrun.jbank.exception.WalletNotFoundException;
 import com.buildrun.jbank.repository.TransferRepository;
@@ -29,6 +30,10 @@ public class TransferService {
                 .orElseThrow(() -> new WalletNotFoundException("receiver does not exist"));
         var sender = walletRepository.findById(dto.sender())
                 .orElseThrow(() -> new WalletNotFoundException("sender does not exist"));
+        if (dto.sender().equals(dto.receiver())) {
+            throw new TransferException(
+                    "sender and receiver must be different", ProblemTypes.INVALID_TRANSFER);
+        }
         if (sender.getBalance().compareTo(dto.value()) < 0) {
             throw new TransferException(
                     "insufficient balance. your current balance is less than the amount you are sending");

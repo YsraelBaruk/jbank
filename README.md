@@ -121,7 +121,14 @@ erDiagram
     }
 ```
 
-Tabelas no banco: `tb_wallers`, `tb_deposit` e `tb_transfers`.
+Tabelas no banco: `tb_wallets`, `tb_deposit` e `tb_transfers`.
+
+Bancos criados antes da renomeação de `tb_wallers` para `tb_wallets` precisam aplicar a migration [`docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql`](docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql):
+
+```bash
+docker compose -f docker/docker-compose.yml exec -T mysql \
+  mysql -ujbank -psecret jbankdb < docker/migrations/01_rename_tb_wallers_to_tb_wallets.sql
+```
 
 ## Endpoints
 
@@ -202,8 +209,8 @@ Query params:
 
 | Parâmetro | Padrão | Descrição |
 |-----------|--------|-----------|
-| page | 0 | Número da página (base 0) |
-| pageSize | 10 | Quantidade de itens por página |
+| page | 0 | Número da página (base 0); valores negativos são ajustados para 0 |
+| pageSize | 10 | Quantidade de itens por página; valores acima de 100 são ajustados silenciosamente para 100 e abaixo de 1 para 1 |
 
 **Response — 200 OK:**
 
@@ -224,6 +231,22 @@ Query params:
       "value": 100.00,
       "dateTime": "2026-01-01T10:00:00",
       "operation": "CREDIT"
+    },
+    {
+      "statementId": "8b2d3c4e-5f60-4a71-8b92-0c1d2e3f4a5b",
+      "type": "transfer",
+      "literal": "money received from cc90d27e-c5eb-4efe-89ca-11cf242b124f",
+      "value": 50.00,
+      "dateTime": "2026-01-01T11:00:00",
+      "operation": "CREDIT"
+    },
+    {
+      "statementId": "9c3e4d5f-6071-4b82-9ca3-1d2e3f4a5b6c",
+      "type": "transfer",
+      "literal": "money sent to ada03500-5d02-4e79-8f97-7c0125491d61",
+      "value": 30.00,
+      "dateTime": "2026-01-01T12:00:00",
+      "operation": "DEBIT"
     }
   ],
   "pagination": {
@@ -243,8 +266,8 @@ Query params:
 | 201 | Recurso criado |
 | 204 | Operação concluída sem conteúdo |
 | 400 | Requisição inválida (validação, JSON malformado ou UUID inválido) |
-| 404 | Carteira não encontrada (`sender`/`receiver` inexistentes) |
-| 422 | Regra de negócio violada (saldo insuficiente, carteira com saldo ao excluir, dados duplicados) |
+| 404 | Carteira não encontrada (depósito, extrato, exclusão ou `sender`/`receiver` inexistentes) |
+| 422 | Regra de negócio violada (saldo insuficiente, transferência para a própria carteira, carteira com saldo ao excluir, dados duplicados) |
 | 500 | Erro interno do servidor |
 
 ### Formato de erro
@@ -260,6 +283,7 @@ Os erros seguem o padrão **Problem Details (RFC 9457)**. O campo `type` usa URN
 | `urn:jbank:problem:wallet-data-already-exists` | 422 | CPF ou e-mail já cadastrado |
 | `urn:jbank:problem:wallet-cannot-be-deleted` | 422 | Tentativa de excluir carteira com saldo |
 | `urn:jbank:problem:insufficient-balance` | 422 | Saldo insuficiente na transferência |
+| `urn:jbank:problem:invalid-transfer` | 422 | Transferência da carteira para ela mesma |
 | `urn:jbank:problem:invalid-statement` | 500 | Tipo de operação inesperado no extrato |
 | `urn:jbank:problem:internal-server-error` | 500 | Erro interno genérico |
 

@@ -1,8 +1,12 @@
 package com.buildrun.jbank.exception;
 
 import com.buildrun.jbank.exception.dto.InvalidParamDto;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -15,6 +19,21 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger logger = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler(Exception.class)
+    public ProblemDetail handleUnexpected(Exception e) {
+        if (e instanceof ErrorResponse er) {
+            return er.getBody();
+        }
+        logger.error("Unexpected error", e);
+        var pd = ProblemDetail.forStatus(HttpStatus.INTERNAL_SERVER_ERROR);
+        pd.setType(ProblemTypes.INTERNAL_SERVER_ERROR);
+        pd.setTitle("JBank Internal Server Error");
+        pd.setDetail("Contact JBank support");
+        return pd;
+    }
 
     @ExceptionHandler(JBankException.class)
     public ProblemDetail handle(JBankException e) {

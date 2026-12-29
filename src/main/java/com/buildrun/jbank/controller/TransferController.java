@@ -11,10 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping(path = "/transfers")
-public class TranferController {
+public class TransferController {
     private final TransferService transferService;
 
-    public TranferController(TransferService transferService) {
+    public TransferController(TransferService transferService) {
         this.transferService = transferService;
     }
 
