@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JBank - API Documentation</title>
+    <style>
+        body { margin: 0; padding: 0; }
+        #bruno-api-docs { width: 100vw; height: 100vh; }
+    </style>
+    <link rel="stylesheet" href="https://cdn.usebruno.com/api-docs/api-docs.css">
+    <script src="https://cdn.usebruno.com/api-docs/api-docs.js"></script>
+</head>
+<body>
+    <div id="bruno-api-docs"></div>
+    <script>
+        const collectionData = "opencollection: 1.0.0\ninfo:\n  name: JBank\nconfig:\n  proxy:\n    inherit: true\n    config:\n      protocol: http\n      hostname: ''\n      port: ''\n      auth:\n        username: ''\n        password: ''\n      bypassProxy: ''\nitems:\n  - info:\n      name: Create Wallet\n      type: http\n      seq: 1\n    http:\n      method: POST\n      url: '{{localhost}}/wallets'\n      body:\n        type: json\n        data: |-\n          {\n            \"cpf\": \"045.690.610-01\",\n            \"email\": \"leonidas10@email.com\",\n            \"name\": \"Paulo Ferreira Barbosa\"\n          }\n      auth: inherit\n    runtime:\n      variables:\n        - name: localhost\n          value: http://localhost:8080\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n      forwardAuthorizationHeader: false\n  - info:\n      name: Deposit Money\n      type: http\n      seq: 2\n    http:\n      method: POST\n      url: '{{localhost}}/wallets/ada03500-5d02-4e79-8f97-7c0125491d61/deposits'\n      body:\n        type: json\n        data: |-\n          {\n            \"value\": 300\n          }\n      auth: inherit\n    runtime:\n      variables:\n        - name: localhost\n          value: http://localhost:8080\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n      forwardAuthorizationHeader: false\n  - info:\n      name: Delete Wallet\n      type: http\n      seq: 3\n    http:\n      method: DELETE\n      url: '{{localhost}}/wallets/f664e7be-5dbd-4b51-b782-6e30f19c4d2c'\n      body:\n        type: json\n        data: ''\n      auth: inherit\n    runtime:\n      variables:\n        - name: localhost\n          value: http://localhost:8080\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n      forwardAuthorizationHeader: false\n  - info:\n      name: Transfer Money\n      type: http\n      seq: 4\n    http:\n      method: POST\n      url: '{{localhost}}/transfers'\n      body:\n        type: json\n        data: |-\n          {\n            \"sender\": \"ada03500-5d02-4e79-8f97-7c0125491d61\",\n            \"value\": 200,\n            \"receiver\": \"cc90d27e-c5eb-4efe-89ca-11cf242b124f\"\n          }\n      auth: inherit\n    runtime:\n      variables:\n        - name: localhost\n          value: http://localhost:8080\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n      forwardAuthorizationHeader: false\n  - info:\n      name: Get Statement\n      type: http\n      seq: 5\n    http:\n      method: GET\n      url: '{{localhost}}/wallets/bda03500-5d02-4e79-8f97-7c0125491d61/statements?paeg=2&pageSize=1'\n      params:\n        - name: paeg\n          value: '2'\n          type: query\n        - name: pageSize\n          value: '1'\n          type: query\n      auth: inherit\n    runtime:\n      variables:\n        - name: localhost\n          value: http://localhost:8080\n    settings:\n      encodeUrl: true\n      timeout: 0\n      followRedirects: true\n      maxRedirects: 5\n      forwardAuthorizationHeader: false\nbundled: true\nextensions:\n  bruno:\n    ignore:\n      - node_modules\n      - .git\n    exportedAt: '2026-12-29T00:49:31.117Z'\n    exportedUsing: Bruno/4.4.0\n";
+        Bruno.apiDocs(document.getElementById('bruno-api-docs'), {
+            content: collectionData,
+            theme: 'light'
+        });
+    </script>
+</body>
+</html>

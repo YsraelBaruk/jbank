@@ -9,6 +9,8 @@
 
 API REST para gerenciamento de carteiras digitais: permite cadastrar e excluir carteiras, realizar depósitos e transferências entre carteiras e consultar o extrato paginado de cada uma com depósitos e transferências unificados.
 
+Documentação interativa da API: abra [`docs.html`](docs.html) no navegador.
+
 ## Sobre o projeto
 
 O JBank API é uma aplicação back-end desenvolvida em Spring Boot que simula operações essenciais de uma conta digital. Os recursos são expostos por endpoints REST e persistidos em um banco de dados relacional MySQL.
@@ -343,6 +345,10 @@ http://localhost:8080
 
 ## Como testar as requisições
 
+### Documentação interativa (Bruno)
+
+Abra o arquivo [`docs.html`](docs.html) no navegador para visualizar a coleção de requisições da API (criar carteira, depositar, transferir, consultar extrato e excluir carteira) com exemplos prontos.
+
 ### Utilizando Postman
 
 1. Abra o Postman e crie uma nova requisição.
@@ -435,6 +441,7 @@ docker/
 
 pom.xml
 README.md
+docs.html
 ```
 
 | Camada | Responsabilidade |
