@@ -313,15 +313,15 @@ git clone https://github.com/seu-usuario/jbank.git
 cd jbank
 ```
 
-### 3. Subir o banco de dados
+### 3. Subir banco de dados e aplicação
 
 ```bash
-docker compose -f docker/docker-compose.yml up -d
+docker compose -f docker/docker-compose.yml up -d --build
 ```
 
-O Compose sobe um MySQL na porta `3306` com o banco `jbankdb` e o usuário `jbank`, já compatível com o `application.properties` do projeto.
+O Compose sobe o MySQL na porta `3306` (banco `jbankdb`, usuário `jbank`) e a aplicação na porta `8080`, com build da imagem `jbank-api` feita a partir do `Dockerfile` na raiz do projeto. A aplicação só inicia depois que o MySQL fica saudável.
 
-Se preferir um MySQL próprio, ajuste as credenciais em `src/main/resources/application.properties`:
+Se preferir rodar localmente, suba apenas o MySQL com `docker compose -f docker/docker-compose.yml up -d mysql` e ajuste as credenciais em `src/main/resources/application.properties`:
 
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/jbankdb
@@ -331,7 +331,9 @@ spring.datasource.password=SUA_SENHA
 
 O Hibernate está configurado com `ddl-auto=update`, criando/atualizando as tabelas automaticamente na inicialização.
 
-### 4. Executar a aplicação
+### 4. Executar a aplicação localmente (opcional)
+
+Se optou por rodar a aplicação fora do Docker:
 
 ```bash
 ./mvnw spring-boot:run

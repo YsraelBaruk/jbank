@@ -17,6 +17,8 @@ services:
       retries: 10
 
   app:
+    container_name: docker-jbank
+    image: jbank-api:latest
     build:
       context: ..
       dockerfile: Dockerfile
