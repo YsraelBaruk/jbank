@@ -369,6 +369,22 @@ A aplicação estará disponível em:
 http://localhost:8080
 ```
 
+## Screenshots
+
+| Criar carteira | Depositar |
+|---|---|
+| ![Criar carteira](media/screenshot-01.png) | ![Depositar](media/screenshot-02.png) |
+
+| Transferir | Consultar extrato |
+|---|---|
+| ![Transferir](media/screenshot-03.png) | ![Consultar extrato](media/screenshot-04.png) |
+
+## Apresentação
+
+<div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/1258456932?autopause=0&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;muted=1&amp;loop=1" frameborder="0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;top:0;left:0;width:100%;height:100%;" title="004-jbank"></iframe></div><script src="https://player.vimeo.com/api/player.js"></script>
+
+Vídeo demonstrando as requisições da API (criar carteira, depositar, transferir e consultar extrato) no Vimeo: [004-jbank](https://player.vimeo.com/video/1258456932).
+
 ## Como testar as requisições
 
 ### Documentação interativa (Bruno)
