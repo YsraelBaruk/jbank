@@ -79,7 +79,7 @@ public class WalletService {
                 .orElseThrow(() -> new WalletNotFoundException("there is no wallet with this id"));
         var pageRequest = PageRequest.of(
                 Math.max(page, 0),
-                Math.min(Math.max(pageSize, 1), 100),
+                Math.clamp(pageSize, 1, 100),
                 Sort.Direction.DESC,
                 "statement_date_time");
         var statements = walletRepository.findStatements(walletId.toString(), pageRequest)
